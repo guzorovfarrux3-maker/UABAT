@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UABAT — Universitet Auditoriyalarini Boshqarish Axborot Tizimi</title>
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-light: #2563eb;
+      --accent: #0ea5e9;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --warning: #d97706;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      color: #fff; padding: 2.2rem 1.5rem; text-align: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    header h1 { font-size: 1.8rem; margin-bottom: 0.4rem; }
+    header p { opacity: 0.9; font-size: 0.95rem; }
+    .badge-row { margin-top: 1rem; display: flex; justify-content: center; gap: 0.6rem; flex-wrap: wrap; }
+    .badge { background: rgba(255,255,255,0.18); padding: 0.3rem 0.85rem; border-radius: 999px; font-size: 0.82rem; }
+    nav {
+      background: #fff; position: sticky; top: 0; z-index: 100;
+      display: flex; justify-content: center; flex-wrap: wrap; gap: 0.4rem;
+      padding: 0.75rem 1rem; border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+    }
+    nav button {
+      border: 1px solid var(--border); background: #f8fafc; color: var(--text);
+      padding: 0.5rem 1rem; border-radius: 8px; cursor: pointer; font-weight: 600;
+      font-size: 0.88rem; transition: 0.2s;
+    }
+    nav button:hover, nav button.active {
+      background: var(--primary-light); color: #fff; border-color: var(--primary-light);
+    }
+    main { max-width: 1120px; margin: 1.5rem auto; padding: 0 1rem; }
+    .tab-section { display: none; animation: fadeIn 0.25s ease; }
+    .tab-section.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .card {
+      background: var(--card); border-radius: 12px; padding: 1.5rem;
+      margin-bottom: 1.5rem; border: 1px solid var(--border);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+    }
+    h2 { color: var(--primary); font-size: 1.3rem; margin-bottom: 1rem; border-left: 4px solid var(--primary-light); padding-left: 0.7rem; }
+    h3 { color: var(--text); font-size: 1.05rem; margin: 1rem 0 0.5rem; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+    .info-box { background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 1rem; }
+    .info-box strong { color: var(--primary); display: block; margin-bottom: 0.3rem; }
+    table { width: 100%; border-collapse: collapse; margin-top: 0.6rem; font-size: 0.88rem; }
+    th, td { border: 1px solid var(--border); padding: 0.6rem 0.75rem; text-align: left; }
+    th { background: #eff6ff; color: var(--primary); font-weight: 700; }
+    tr:nth-child(even) { background: #f8fafc; }
+    .tag { display: inline-block; padding: 0.15rem 0.55rem; border-radius: 6px; font-size: 0.78rem; font-weight: 600; }
+    .tag-must { background: #fee2e2; color: #b91c1c; }
+    .tag-should { background: #fef3c7; color: #b45309; }
+    .tag-could { background: #e0f2fe; color: #0369a1; }
+    .tag-pass { background: #dcfce7; color: #15803d; }
+    .tag-fail { background: #fee2e2; color: #b91c1c; }
+    .uml-box {
+      background: #0f172a; color: #e2e8f0; padding: 1rem; border-radius: 10px;
+      overflow-x: auto; font-family: 'Consolas', monospace; font-size: 0.82rem; line-height: 1.4;
+    }
+    .progress-wrap { background: #e2e8f0; border-radius: 999px; height: 12px; overflow: hidden; margin-top: 0.3rem; }
+    .progress-bar { background: var(--primary-light); height: 100%; border-radius: 999px; }
+    /* Demo Simulator */
+    .demo-controls { display: flex; gap: 0.8rem; flex-wrap: wrap; margin-bottom: 1rem; }
+    .demo-controls select, .demo-controls input, .demo-controls button {
+      padding: 0.55rem 0.85rem; border-radius: 8px; border: 1px solid var(--border); font-size: 0.9rem;
+    }
+    .demo-controls button { background: var(--primary-light); color: #fff; border: none; cursor: pointer; font-weight: 600; }
+    .room-card { border: 1px solid var(--border); border-radius: 10px; padding: 1rem; background: #fff; }
+    .room-status { font-weight: 700; font-size: 0.82rem; margin-top: 0.4rem; }
+    .status-free { color: var(--success); }
+    .status-busy { color: var(--danger); }
+    .btn-book {
+      margin-top: 0.6rem; width: 100%; padding: 0.45rem; border: none; border-radius: 6px;
+      background: var(--success); color: #fff; font-weight: 600; cursor: pointer;
+    }
+    .btn-book:disabled { background: #94a3b8; cursor: not-allowed; }
+    footer { text-align: center; padding: 1.5rem; color: var(--muted); font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Universitet Auditoriyalaridan Foydalanishni Boshqarish Axborot Tizimi (UABAT)</h1>
+  <p>Fan: Axborot tizimlarini ishlab chiqish metodologiyasi — Loyiha hujjatlari va interaktiv prototip</p>
+  <div class="badge-row">
+    <span class="badge">Talaba: Ğuzarov Farrux </span>
+    <span class="badge">Guruh: ATT-324</span>
+    <span class="badge">Metodologiya: Agile / Scrum & UML</span>
+  </div>
+</header>
+
+<nav>
+  <button class="active" onclick="openTab('demo', this)">🏫 Jonli Demo (Tizim)</button>
+  <button onclick="openTab('talablar', this)">📋 1. Talablar Tahlili</button>
+  <button onclick="openTab('agile', this)">⚡ 2. Agile & Scrum</button>
+  <button onclick="openTab('uml', this)">📐 3. UML Diagrammalar</button>
+  <button onclick="openTab('db', this)">🗄️ 4. Ma'lumotlar Bazasi</button>
+  <button onclick="openTab('test', this)">✅ 5. Testlash & Joriy Etish</button>
+</nav>
+
+<main>
+  <!-- 0. JONLI DEMO -->
+  <section id="demo" class="tab-section active">
+    <div class="card">
+      <h2>Auditoriyalar Bandligini Tekshirish va Bron Qilish (Interaktiv Prototip)</h2>
+      <p style="color: var(--muted); margin-bottom: 1rem;">Ushbu modul orqali bo‘sh auditoriyalarni sig‘imi va turi bo‘yicha filtrlashingiz hamda real vaqt rejimida bron qilishingiz mumkin.</p>
+      <div class="demo-controls">
+        <select id="filterType" onchange="renderRooms()">
+          <option value="all">Barcha xona turlari</option>
+          <option value="Ma'ruza">Ma'ruza zali</option>
+          <option value="Laboratoriya">Laboratoriya</option>
+          <option value="Amaliyot">Amaliyot xonasi</option>
+        </select>
+        <input type="number" id="filterCap" placeholder="Minimal sig'im (masalan: 30)" oninput="renderRooms()" />
+        <input type="date" id="bookDate" value="2026-12-18" />
+        <select id="bookPara">
+          <option value="1-para (08:30)">1-para (08:30)</option>
+          <option value="2-para (10:00)">2-para (10:00)</option>
+          <option value="3-para (11:30)">3-para (11:30)</option>
+          <option value="4-para (13:30)">4-para (13:30)</option>
+        </select>
+      </div>
+      <div id="roomsGrid" class="grid-3"></div>
+    </div>
+  </section>
+
+  <!-- 1. TALABLAR TAHLILI -->
+  <section id="talablar" class="tab-section">
+    <div class="card">
+      <h2>Muammo, Maqsad va Manfaatdor Tomonlar</h2>
+      <div class="grid-2">
+        <div class="info-box">
+          <strong>Mavjud muammo</strong>
+          Auditoriyalar bandligini qog‘oz va Excelda boshqarish oqibatida dars vaqtlarining ustma-ust tushib qolishi, bo‘sh xonalarni tezkor topish imkoniyati yo‘qligi.
+        </div>
+        <div class="info-box">
+          <strong>AT yaratish maqsadi</strong>
+          Auditoriyalar fondini raqamlashtirish, real vaqt rejimida bandlikni nazorat qilish, konfliktlarni bloklash va onlayn bron qilish tizimini yaratish.
+        </div>
+      </div>
+
+      <h3>Funksional va Nofunksional Talablar (MoSCoW)</h3>
+      <table>
+        <thead>
+          <tr><th>ID</th><th>Talab tavsifi</th><th>Foydalanuvchi</th><th>Ustuvorlik</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>FR-01</td><td>Auditoriyalar bazasini (bino, sig‘im, turi, jihozlar) shakllantirish</td><td>Dispetcher</td><td><span class="tag tag-must">Must Have</span></td></tr>
+          <tr><td>FR-02</td><td>Haftalik dars jadvalini auditoriyalarga biriktirish</td><td>Dispetcher</td><td><span class="tag tag-must">Must Have</span></td></tr>
+          <tr><td>FR-03</td><td>Bir vaqtda bitta xonaga ikkita dars yozilishini avtomatik bloklash</td><td>Tizim</td><td><span class="tag tag-must">Must Have</span></td></tr>
+          <tr><td>FR-04</td><td>Sana, para va sig‘im bo‘yicha bo‘sh auditoriyalarni qidirish</td><td>Dekanat</td><td><span class="tag tag-should">Should Have</span></td></tr>
+          <tr><td>FR-05</td><td>Qo‘shimcha dars yoki tadbir uchun xonani onlayn bron qilish</td><td>Dekanat</td><td><span class="tag tag-should">Should Have</span></td></tr>
+          <tr><td>FR-06</td><td>Auditoriyadagi texnik jihozlar (proektor, kompyuter) holatini ko‘rish</td><td>O‘qituvchi</td><td><span class="tag tag-could">Could Have</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 2. AGILE & SCRUM -->
+  <section id="agile" class="tab-section">
+    <div class="card">
+      <h2>Agile / Scrum Loyiha Rejasi va Sprintlar</h2>
+      <div class="grid-3" style="margin-bottom: 1rem;">
+        <div class="info-box"><strong>Product Owner</strong>O‘quv-uslubiy boshqarma boshlig‘i — talablar va ustuvorlikni belgilaydi.</div>
+        <div class="info-box"><strong>Scrum Master</strong>Jamoa yetakchisi — jarayonni boshqaradi va to‘siqlarni hal qiladi.</div>
+        <div class="info-box"><strong>Development Team</strong>Backend, Frontend dasturchilar va QA testerlar jamoasi.</div>
+      </div>
+      <table>
+        <thead>
+          <tr><th>Sprint</th><th>Davomiyligi</th><th>Asosiy Maqsad</th><th>Kutilayotgan Increment (Natija)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Sprint 1</strong></td><td>2 hafta</td><td>Ma’lumotlar bazasi va rollar tizimini yaratish</td><td>Tizim arxitekturasi, login va auditoriyalar katalogi</td></tr>
+          <tr><td><strong>Sprint 2</strong></td><td>2 hafta</td><td>Jadval integratsiyasi va bron qilish moduli</td><td>Bandlik xaritasi, konflikt tekshiruvi va bron tugmasi</td></tr>
+          <tr><td><strong>Sprint 3</strong></td><td>2 hafta</td><td>Aqlli qidiruv va shaxsiy kabinetlar</td><td>Filtrlar paneli, talaba/o‘qituvchi interfeysi va hisobotlar</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 3. UML DIAGRAMMALAR -->
+  <section id="uml" class="tab-section">
+    <div class="card">
+      <h2>UML Class Diagrammasi (Statik Model)</h2>
+      <p style="color: var(--muted); margin-bottom: 0.6rem;">Vorislik (Foydalanuvchi → Dispetcher, Dekanat, O‘qituvchi), Kompozitsiya (Auditoriya ♦ Jihoz) va Dasturiy qatlamlar (UI, Controller, Repository):</p>
+      <div class="uml-box">
+                       ┌───────────────────────┐
+                       │     Foydalanuvchi     │
+                       ├───────────────────────┤
+                       │ - id: int             │
+                       │ - login: String       │
+                       ├───────────────────────┤
+                       │ + kirish(): bool      │
+                       └───────────────────────┘
+                                   △ (Vorislik)
+           ┌───────────────────────┼───────────────────────┐
+┌─────────────────────┐ ┌─────────────────────┐ ┌─────────────────────┐
+│     Dispetcher      │ │       Dekanat       │ │      Oqituvchi      │
+├─────────────────────┤ ├─────────────────────┤ ├─────────────────────┤
+│ + jadvalBiriktirish()│ │ + xonaBronQilish()  │ │ + jihozKorish()     │
+└─────────────────────┘ └─────────────────────┘ └─────────────────────┘
+           │ 1                     │ 1
+           ▼ 0..*                  ▼ 0..*
+┌─────────────────────┐ 0..*   1 ┌─────────────────────┐ 1   0..* ┌─────────────────────┐
+│     DarsJadvali     │──────────│     Auditoriya      │──────────│        Bron         │
+├─────────────────────┤          ├─────────────────────┤          ├─────────────────────┤
+│ + konfliktTekshirish()│        │ + boshliginiTekshirish()│        │ + holatOzgartirish()│
+└─────────────────────┘          └─────────────────────┘          └─────────────────────┘
+                                            ◆ 1 (Kompozitsiya)
+                                            ▼ 0..*
+                                 ┌─────────────────────┐
+                                 │        Jihoz        │
+                                 └─────────────────────┘
+      </div>
+
+      <h3>UML Sequence Diagrammasi (UC-05: Bo‘sh auditoriyani bron qilish)</h3>
+      <div class="uml-box">
+Dekanat               BronUI            BronController        BronRepository
+   │                    │                     │                     │
+   │──yuborish(aId)────▶│                     │                     │
+   │                    │──saqlash(aId)──────▶│                     │
+   │                    │                     │──yozish(aId)───────▶│
+   │                    │                     │◀──natija: bool──────│
+   │  [alt: muvaffaqiyatli]                   │                     │
+   │                    │◀──────true──────────│                     │
+   │◀──Bron qilindi─────│                     │                     │
+   │  [else: xona band]                       │                     │
+   │                    │◀──────false─────────│                     │
+   │◀──Xatolik xabari───│                     │                     │
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. MA'LUMOTLAR BAZASI -->
+  <section id="db" class="tab-section">
+    <div class="card">
+      <h2>Relyatsion Ma'lumotlar Bazasi Strukturasi (5 ta jadval)</h2>
+      <table>
+        <thead>
+          <tr><th>Jadval nomi</th><th>Birlamchi kalit (PK)</th><th>Tashqi kalit (FK)</th><th>Asosiy maydonlar</th><th>Bog‘lanish</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>BINOLAR</strong></td><td><code>bino_id</code></td><td>—</td><td>bino_nomi, qavatlar_soni</td><td>1 : N → AUDITORIYALAR</td></tr>
+          <tr><td><strong>AUDITORIYALAR</strong></td><td><code>auditoriya_id</code></td><td><code>bino_id</code></td><td>xona_raqami, sigim, turi</td><td>1 : N → JADVAL / BRON</td></tr>
+          <tr><td><strong>FOYDALANUVCHILAR</strong></td><td><code>user_id</code></td><td>—</td><td>fish, rol (Dispetcher/Dekanat)</td><td>1 : N → JADVAL / BRON</td></tr>
+          <tr><td><strong>DARS_JADVALI</strong></td><td><code>jadval_id</code></td><td><code>auditoriya_id, user_id</code></td><td>hafta_kuni, para</td><td>N : 1 ← AUDITORIYALAR</td></tr>
+          <tr><td><strong>BRONLAR</strong></td><td><code>bron_id</code></td><td><code>auditoriya_id, user_id</code></td><td>sana, holat</td><td>N : 1 ← AUDITORIYALAR</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 5. TESTLASH VA JORIY ETISH -->
+  <section id="test" class="tab-section">
+    <div class="card">
+      <h2>Testlash Natijalari va Sifat Bahosi (Q = 82,5% — Yaxshi)</h2>
+      <div class="grid-2" style="margin-bottom: 1rem;">
+        <div>
+          <p><strong>Test muvaffaqiyati (T): 8 / 10 = 80%</strong></p>
+          <div class="progress-wrap"><div class="progress-bar" style="width: 80%;"></div></div>
+        </div>
+        <div>
+          <p><strong>Umumiy sifat ko‘rsatkichi (Q): 33 / 40 = 82,5%</strong></p>
+          <div class="progress-wrap"><div class="progress-bar" style="width: 82.5%; background: var(--success);"></div></div>
+        </div>
+      </div>
+
+      <table>
+        <thead>
+          <tr><th>Test ID</th><th>Tekshirilgan funksiya</th><th>Kutilgan natija</th><th>Holat</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>TC-01 / TC-02</td><td>Tizimga kirish va noto‘g‘ri parol nazorati</td><td>Autentifikatsiya to‘g‘ri ishladi</td><td><span class="tag tag-pass">PASS</span></td></tr>
+          <tr><td>TC-03 / TC-04</td><td>Bo‘sh xona qidirish va dars jadvali biriktirish</td><td>Ma’lumotlar bazaga saqlandi</td><td><span class="tag tag-pass">PASS</span></td></tr>
+          <tr><td>TC-05</td><td>Konflikt nazorati (bitta xonaga 2 ta dars)</td><td>Ikkinchi yozuv avtomatik bloklandi</td><td><span class="tag tag-pass">PASS</span></td></tr>
+          <tr><td>TC-07</td><td>Auditoriya yuklama (bandlik) foizini hisoblash</td><td>80% o‘rniga 75% chiqdi (BUG-01)</td><td><span class="tag tag-fail">FAIL</span></td></tr>
+          <tr><td>TC-09</td><td>Bir vaqtga takroriy bron yuborish</td><td>UNIQUE cheklovi qo‘shilishi kerak (BUG-02)</td><td><span class="tag tag-fail">FAIL</span></td></tr>
+          <tr><td>TC-10</td><td>Qidiruv va filtrlash tezkorligi</td><td>1,6 soniya (me’yor: 2 soniyagacha)</td><td><span class="tag tag-pass">PASS</span></td></tr>
+        </tbody>
+      </table>
+
+      <h3>Joriy etish strategiyasi: Pilot Deployment (14 kunlik reja)</h3>
+      <p style="color: var(--muted); font-size: 0.9rem;">
+        1-kun: Server tayyorlash → 2–3-kun: O‘rnatish va bazani ko‘chirish → 4–5-kun: Xodimlarni o‘qitish → 6–10-kun: Bitta fakultetda tajriba sinovi → 11–12-kun: Xatolarni tuzatish → 13–14-kun: To‘liq topshirish.
+      </p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  Universitet auditoriyalaridan foydalanishni boshqarish axborot tizimi (UABAT) • 2026
+</footer>
+
+<script>
+  const rooms = [
+    { id: 101, bino: "Asosiy bino", xona: "105-xona", turi: "Ma'ruza", sigim: 120, jihoz: "2 ta Proektor, Mikrofon", busy: false },
+    { id: 102, bino: "AT binosi", xona: "204-xona", turi: "Laboratoriya", sigim: 30, jihoz: "30 ta Kompyuter, Smart-doska", busy: false },
+    { id: 103, bino: "AT binosi", xona: "301-xona", turi: "Amaliyot", sigim: 40, jihoz: "Proektor, Wi-Fi", busy: true },
+    { id: 104, bino: "Asosiy bino", xona: "210-xona", turi: "Ma'ruza", sigim: 90, jihoz: "Proektor, Konditsioner", busy: false },
+    { id: 105, bino: "Tabiiy fanlar", xona: "112-xona", turi: "Laboratoriya", sigim: 25, jihoz: "Maxsus stendlar, Proektor", busy: false },
+    { id: 106, bino: "AT binosi", xona: "305-xona", turi: "Amaliyot", sigim: 35, jihoz: "Televizor panel, Wi-Fi", busy: false }
+  ];
+
+  function renderRooms() {
+    const type = document.getElementById('filterType').value;
+    const minCap = parseInt(document.getElementById('filterCap').value) || 0;
+    const grid = document.getElementById('roomsGrid');
+    grid.innerHTML = '';
+
+    rooms.filter(r => (type === 'all' || r.turi === type) && r.sigim >= minCap).forEach(r => {
+      grid.innerHTML += `
+        <div class="room-card">
+          <strong>${r.bino} — ${r.xona}</strong>
+          <p style="font-size:0.85rem; color:#475569;">Turi: ${r.turi} | Sig'im: ${r.sigim} kishi</p>
+          <p style="font-size:0.82rem; color:#64748b;">Jihozlar: ${r.jihoz}</p>
+          <div class="room-status ${r.busy ? 'status-busy' : 'status-free'}">
+            ${r.busy ? '🔴 Band qilingan' : '🟢 Bo‘sh (Bron qilish mumkin)'}
+          </div>
+          <button class="btn-book" ${r.busy ? 'disabled' : ''} onclick="bookRoom(${r.id})">
+            ${r.busy ? 'Band' : 'Bron qilish'}
+          </button>
+        </div>
+      `;
+    });
+  }
+
+  function bookRoom(id) {
+    const room = rooms.find(r => r.id === id);
+    const date = document.getElementById('bookDate').value;
+    const para = document.getElementById('bookPara').value;
+    if (room && !room.busy) {
+      room.busy = true;
+      alert(`Muvaffaqiyatli! ${room.bino}, ${room.xona} (${date}, ${para}) uchun bron qilindi.`);
+      renderRooms();
+    }
+  }
+
+  function openTab(tabId, btn) {
+    document.querySelectorAll('.tab-section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+    document.getElementById(tabId).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  renderRooms();
+</script>
+</body>
+</html>
