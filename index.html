@@ -12,352 +12,491 @@
       --bg: #f1f5f9;
       --card: #ffffff;
       --text: #0f172a;
-      --muted: #475569;
+      --muted: #64748b;
       --border: #e2e8f0;
       --success: #16a34a;
       --danger: #dc2626;
       --warning: #d97706;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
-    body { background: var(--bg); color: var(--text); line-height: 1.6; }
-    header {
-      background: linear-gradient(135deg, var(--primary), var(--primary-light));
-      color: #fff; padding: 2.2rem 1.5rem; text-align: center;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    body { background: var(--bg); color: var(--text); min-height: 100vh; }
+
+    /* LOGIN SCREEN */
+    .login-wrapper {
+      min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(135deg, #0f172a, #1e3a8a, #2563eb); padding: 1rem;
     }
-    header h1 { font-size: 1.8rem; margin-bottom: 0.4rem; }
-    header p { opacity: 0.9; font-size: 0.95rem; }
-    .badge-row { margin-top: 1rem; display: flex; justify-content: center; gap: 0.6rem; flex-wrap: wrap; }
-    .badge { background: rgba(255,255,255,0.18); padding: 0.3rem 0.85rem; border-radius: 999px; font-size: 0.82rem; }
-    nav {
-      background: #fff; position: sticky; top: 0; z-index: 100;
-      display: flex; justify-content: center; flex-wrap: wrap; gap: 0.4rem;
-      padding: 0.75rem 1rem; border-bottom: 1px solid var(--border);
-      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+    .login-box {
+      background: #fff; width: 100%; max-width: 430px; border-radius: 16px;
+      padding: 2rem; box-shadow: 0 20px 40px rgba(0,0,0,0.25);
     }
-    nav button {
-      border: 1px solid var(--border); background: #f8fafc; color: var(--text);
-      padding: 0.5rem 1rem; border-radius: 8px; cursor: pointer; font-weight: 600;
-      font-size: 0.88rem; transition: 0.2s;
+    .login-logo {
+      text-align: center; margin-bottom: 1.5rem;
     }
-    nav button:hover, nav button.active {
-      background: var(--primary-light); color: #fff; border-color: var(--primary-light);
+    .login-logo span {
+      display: inline-block; background: #eff6ff; color: var(--primary-light);
+      font-weight: 800; padding: 0.4rem 0.9rem; border-radius: 10px; font-size: 1.1rem; margin-bottom: 0.5rem;
     }
-    main { max-width: 1120px; margin: 1.5rem auto; padding: 0 1rem; }
-    .tab-section { display: none; animation: fadeIn 0.25s ease; }
-    .tab-section.active { display: block; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
-    .card {
-      background: var(--card); border-radius: 12px; padding: 1.5rem;
-      margin-bottom: 1.5rem; border: 1px solid var(--border);
-      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+    .login-logo h1 { font-size: 1.25rem; color: var(--text); }
+    .login-logo p { font-size: 0.85rem; color: var(--muted); margin-top: 0.25rem; }
+    .form-group { margin-bottom: 1rem; }
+    .form-group label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.35rem; color: #334155; }
+    .form-group input, .form-group select {
+      width: 100%; padding: 0.65rem 0.85rem; border: 1px solid var(--border);
+      border-radius: 8px; font-size: 0.92rem; outline: none; transition: 0.2s;
     }
-    h2 { color: var(--primary); font-size: 1.3rem; margin-bottom: 1rem; border-left: 4px solid var(--primary-light); padding-left: 0.7rem; }
-    h3 { color: var(--text); font-size: 1.05rem; margin: 1rem 0 0.5rem; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
-    .info-box { background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 1rem; }
-    .info-box strong { color: var(--primary); display: block; margin-bottom: 0.3rem; }
-    table { width: 100%; border-collapse: collapse; margin-top: 0.6rem; font-size: 0.88rem; }
-    th, td { border: 1px solid var(--border); padding: 0.6rem 0.75rem; text-align: left; }
-    th { background: #eff6ff; color: var(--primary); font-weight: 700; }
-    tr:nth-child(even) { background: #f8fafc; }
-    .tag { display: inline-block; padding: 0.15rem 0.55rem; border-radius: 6px; font-size: 0.78rem; font-weight: 600; }
-    .tag-must { background: #fee2e2; color: #b91c1c; }
-    .tag-should { background: #fef3c7; color: #b45309; }
-    .tag-could { background: #e0f2fe; color: #0369a1; }
-    .tag-pass { background: #dcfce7; color: #15803d; }
-    .tag-fail { background: #fee2e2; color: #b91c1c; }
-    .uml-box {
-      background: #0f172a; color: #e2e8f0; padding: 1rem; border-radius: 10px;
-      overflow-x: auto; font-family: 'Consolas', monospace; font-size: 0.82rem; line-height: 1.4;
+    .form-group input:focus, .form-group select:focus { border-color: var(--primary-light); box-shadow: 0 0 0 3px rgba(37,99,235,0.12); }
+    .btn-primary {
+      width: 100%; padding: 0.72rem; background: var(--primary-light); color: #fff;
+      border: none; border-radius: 8px; font-size: 0.95rem; font-weight: 700; cursor: pointer; transition: 0.2s;
     }
-    .progress-wrap { background: #e2e8f0; border-radius: 999px; height: 12px; overflow: hidden; margin-top: 0.3rem; }
-    .progress-bar { background: var(--primary-light); height: 100%; border-radius: 999px; }
-    /* Demo Simulator */
-    .demo-controls { display: flex; gap: 0.8rem; flex-wrap: wrap; margin-bottom: 1rem; }
-    .demo-controls select, .demo-controls input, .demo-controls button {
-      padding: 0.55rem 0.85rem; border-radius: 8px; border: 1px solid var(--border); font-size: 0.9rem;
+    .btn-primary:hover { background: var(--primary); }
+    .quick-roles { margin-top: 1.25rem; padding-top: 1rem; border-top: 1px dashed var(--border); }
+    .quick-roles p { font-size: 0.78rem; color: var(--muted); text-align: center; margin-bottom: 0.6rem; }
+    .role-pills { display: grid; grid-template-columns: 1fr 1fr; gap: 0.45rem; }
+    .role-pill {
+      padding: 0.45rem; border: 1px solid var(--border); background: #f8fafc; border-radius: 7px;
+      font-size: 0.8rem; font-weight: 600; cursor: pointer; text-align: center; transition: 0.15s;
     }
-    .demo-controls button { background: var(--primary-light); color: #fff; border: none; cursor: pointer; font-weight: 600; }
-    .room-card { border: 1px solid var(--border); border-radius: 10px; padding: 1rem; background: #fff; }
-    .room-status { font-weight: 700; font-size: 0.82rem; margin-top: 0.4rem; }
-    .status-free { color: var(--success); }
-    .status-busy { color: var(--danger); }
-    .btn-book {
-      margin-top: 0.6rem; width: 100%; padding: 0.45rem; border: none; border-radius: 6px;
-      background: var(--success); color: #fff; font-weight: 600; cursor: pointer;
+    .role-pill:hover { background: #eff6ff; border-color: var(--primary-light); color: var(--primary-light); }
+    .error-msg { color: var(--danger); font-size: 0.83rem; text-align: center; margin-bottom: 0.8rem; display: none; }
+
+    /* DASHBOARD LAYOUT */
+    .app-container { display: none; }
+    .topbar {
+      background: #fff; border-bottom: 1px solid var(--border); padding: 0.85rem 1.5rem;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.8rem;
+      position: sticky; top: 0; z-index: 50;
     }
-    .btn-book:disabled { background: #94a3b8; cursor: not-allowed; }
-    footer { text-align: center; padding: 1.5rem; color: var(--muted); font-size: 0.85rem; }
+    .brand { display: flex; align-items: center; gap: 0.6rem; font-weight: 800; color: var(--primary); font-size: 1.1rem; }
+    .user-info { display: flex; align-items: center; gap: 0.8rem; }
+    .role-badge {
+      padding: 0.25rem 0.75rem; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
+      background: #dbeafe; color: var(--primary);
+    }
+    .btn-logout {
+      padding: 0.4rem 0.85rem; background: #fee2e2; color: var(--danger);
+      border: none; border-radius: 7px; font-weight: 600; font-size: 0.83rem; cursor: pointer;
+    }
+    .main-wrap { max-width: 1180px; margin: 1.5rem auto; padding: 0 1rem; }
+
+    /* STATS */
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
+    .stat-card {
+      background: #fff; padding: 1.2rem; border-radius: 12px; border: 1px solid var(--border);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+    }
+    .stat-card span { font-size: 0.82rem; color: var(--muted); font-weight: 600; }
+    .stat-card h2 { font-size: 1.65rem; color: var(--text); margin-top: 0.3rem; }
+
+    /* TABS & CARDS */
+    .sub-nav { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1.2rem; }
+    .sub-btn {
+      padding: 0.55rem 1rem; border-radius: 8px; border: 1px solid var(--border);
+      background: #fff; font-weight: 600; font-size: 0.88rem; cursor: pointer;
+    }
+    .sub-btn.active { background: var(--primary-light); color: #fff; border-color: var(--primary-light); }
+    .panel {
+      background: #fff; border-radius: 12px; padding: 1.4rem; border: 1px solid var(--border);
+      margin-bottom: 1.5rem; box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+    }
+    .panel h3 { font-size: 1.1rem; color: var(--primary); margin-bottom: 1rem; }
+    .form-inline { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 0.75rem; margin-bottom: 1rem; }
+    .form-inline input, .form-inline select {
+      padding: 0.55rem 0.75rem; border: 1px solid var(--border); border-radius: 8px; font-size: 0.88rem;
+    }
+    .btn-action {
+      padding: 0.55rem 1rem; border: none; border-radius: 8px; font-weight: 600;
+      font-size: 0.86rem; cursor: pointer; color: #fff; background: var(--primary-light);
+    }
+    .btn-sm { padding: 0.3rem 0.65rem; font-size: 0.78rem; border-radius: 6px; border: none; cursor: pointer; font-weight: 600; color: #fff; }
+    .bg-green { background: var(--success); }
+    .bg-red { background: var(--danger); }
+    .bg-amber { background: var(--warning); }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.87rem; }
+    th, td { padding: 0.65rem 0.75rem; border-bottom: 1px solid var(--border); text-align: left; }
+    th { background: #f8fafc; color: #334155; font-weight: 700; }
+    .badge { padding: 0.2rem 0.55rem; border-radius: 6px; font-size: 0.76rem; font-weight: 700; }
+    .b-free { background: #dcfce7; color: #15803d; }
+    .b-busy { background: #fee2e2; color: #b91c1c; }
+    .b-wait { background: #fef3c7; color: #b45309; }
+    .hidden { display: none !important; }
   </style>
 </head>
 <body>
 
-<header>
-  <h1>Universitet Auditoriyalaridan Foydalanishni Boshqarish Axborot Tizimi (UABAT)</h1>
-  <p>Fan: Axborot tizimlarini ishlab chiqish metodologiyasi — Loyiha hujjatlari va interaktiv prototip</p>
-  <div class="badge-row">
-    <span class="badge">Talaba: Ğuzarov Farrux </span>
-    <span class="badge">Guruh: ATT-324</span>
-    <span class="badge">Metodologiya: Agile / Scrum & UML</span>
+<!-- 1. KIRISH (LOGIN) OYNASI -->
+<div id="loginView" class="login-wrapper">
+  <div class="login-box">
+    <div class="login-logo">
+      <span>🏛️ UABAT v2.0</span>
+      <h1>Universitet Auditoriyalarini Boshqarish Tizimi</h1>
+      <p>Tizimga kirish uchun login va parolni kiriting</p>
+    </div>
+    <div id="loginError" class="error-msg">Login yoki parol noto‘g‘ri!</div>
+    <form onsubmit="handleLogin(event)">
+      <div class="form-group">
+        <label>Foydalanuvchi logini</label>
+        <input type="text" id="loginInput" placeholder="Masalan: admin" required />
+      </div>
+      <div class="form-group">
+        <label>Parol</label>
+        <input type="password" id="passInput" placeholder="••••••" required />
+      </div>
+      <button type="submit" class="btn-primary">Tizimga kirish →</button>
+    </form>
+
+    <div class="quick-roles">
+      <p>Tezkor kirish (Rolni tanlang — parol avtomatik to‘ldiriladi):</p>
+      <div class="role-pills">
+        <div class="role-pill" onclick="fillLogin('admin')">🛡️ Admin</div>
+        <div class="role-pill" onclick="fillLogin('dispetcher')">📅 Dispetcher</div>
+        <div class="role-pill" onclick="fillLogin('oqituvchi')">👨‍🏫 O‘qituvchi</div>
+        <div class="role-pill" onclick="fillLogin('talaba')">🎓 Talaba</div>
+      </div>
+    </div>
   </div>
-</header>
+</div>
 
-<nav>
-  <button class="active" onclick="openTab('demo', this)">🏫 Jonli Demo (Tizim)</button>
-  <button onclick="openTab('talablar', this)">📋 1. Talablar Tahlili</button>
-  <button onclick="openTab('agile', this)">⚡ 2. Agile & Scrum</button>
-  <button onclick="openTab('uml', this)">📐 3. UML Diagrammalar</button>
-  <button onclick="openTab('db', this)">🗄️ 4. Ma'lumotlar Bazasi</button>
-  <button onclick="openTab('test', this)">✅ 5. Testlash & Joriy Etish</button>
-</nav>
-
-<main>
-  <!-- 0. JONLI DEMO -->
-  <section id="demo" class="tab-section active">
-    <div class="card">
-      <h2>Auditoriyalar Bandligini Tekshirish va Bron Qilish (Interaktiv Prototip)</h2>
-      <p style="color: var(--muted); margin-bottom: 1rem;">Ushbu modul orqali bo‘sh auditoriyalarni sig‘imi va turi bo‘yicha filtrlashingiz hamda real vaqt rejimida bron qilishingiz mumkin.</p>
-      <div class="demo-controls">
-        <select id="filterType" onchange="renderRooms()">
-          <option value="all">Barcha xona turlari</option>
-          <option value="Ma'ruza">Ma'ruza zali</option>
-          <option value="Laboratoriya">Laboratoriya</option>
-          <option value="Amaliyot">Amaliyot xonasi</option>
-        </select>
-        <input type="number" id="filterCap" placeholder="Minimal sig'im (masalan: 30)" oninput="renderRooms()" />
-        <input type="date" id="bookDate" value="2026-12-18" />
-        <select id="bookPara">
-          <option value="1-para (08:30)">1-para (08:30)</option>
-          <option value="2-para (10:00)">2-para (10:00)</option>
-          <option value="3-para (11:30)">3-para (11:30)</option>
-          <option value="4-para (13:30)">4-para (13:30)</option>
-        </select>
-      </div>
-      <div id="roomsGrid" class="grid-3"></div>
+<!-- 2. ASOSIY TIZIM INTERFEYSI -->
+<div id="appView" class="app-container">
+  <header class="topbar">
+    <div class="brand">🏛️ UABAT <span style="font-weight:400; color:var(--muted); font-size:0.88rem;">| Auditoriyalar boshqaruvi</span></div>
+    <div class="user-info">
+      <span id="userFullName" style="font-weight:600; font-size:0.9rem;"></span>
+      <span id="userRoleBadge" class="role-badge"></span>
+      <button class="btn-logout" onclick="logout()">Chiqish</button>
     </div>
-  </section>
+  </header>
 
-  <!-- 1. TALABLAR TAHLILI -->
-  <section id="talablar" class="tab-section">
-    <div class="card">
-      <h2>Muammo, Maqsad va Manfaatdor Tomonlar</h2>
-      <div class="grid-2">
-        <div class="info-box">
-          <strong>Mavjud muammo</strong>
-          Auditoriyalar bandligini qog‘oz va Excelda boshqarish oqibatida dars vaqtlarining ustma-ust tushib qolishi, bo‘sh xonalarni tezkor topish imkoniyati yo‘qligi.
-        </div>
-        <div class="info-box">
-          <strong>AT yaratish maqsadi</strong>
-          Auditoriyalar fondini raqamlashtirish, real vaqt rejimida bandlikni nazorat qilish, konfliktlarni bloklash va onlayn bron qilish tizimini yaratish.
-        </div>
-      </div>
-
-      <h3>Funksional va Nofunksional Talablar (MoSCoW)</h3>
-      <table>
-        <thead>
-          <tr><th>ID</th><th>Talab tavsifi</th><th>Foydalanuvchi</th><th>Ustuvorlik</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>FR-01</td><td>Auditoriyalar bazasini (bino, sig‘im, turi, jihozlar) shakllantirish</td><td>Dispetcher</td><td><span class="tag tag-must">Must Have</span></td></tr>
-          <tr><td>FR-02</td><td>Haftalik dars jadvalini auditoriyalarga biriktirish</td><td>Dispetcher</td><td><span class="tag tag-must">Must Have</span></td></tr>
-          <tr><td>FR-03</td><td>Bir vaqtda bitta xonaga ikkita dars yozilishini avtomatik bloklash</td><td>Tizim</td><td><span class="tag tag-must">Must Have</span></td></tr>
-          <tr><td>FR-04</td><td>Sana, para va sig‘im bo‘yicha bo‘sh auditoriyalarni qidirish</td><td>Dekanat</td><td><span class="tag tag-should">Should Have</span></td></tr>
-          <tr><td>FR-05</td><td>Qo‘shimcha dars yoki tadbir uchun xonani onlayn bron qilish</td><td>Dekanat</td><td><span class="tag tag-should">Should Have</span></td></tr>
-          <tr><td>FR-06</td><td>Auditoriyadagi texnik jihozlar (proektor, kompyuter) holatini ko‘rish</td><td>O‘qituvchi</td><td><span class="tag tag-could">Could Have</span></td></tr>
-        </tbody>
-      </table>
+  <div class="main-wrap">
+    <!-- STATISTIKA KARTALARI -->
+    <div class="stats-grid">
+      <div class="stat-card"><span>Jami auditoriyalar</span><h2 id="statTotalRooms">0</h2></div>
+      <div class="stat-card"><span>Hozir bo‘sh xonalar</span><h2 id="statFreeRooms" style="color:var(--success);">0</h2></div>
+      <div class="stat-card"><span>Dars jadvalidagi darslar</span><h2 id="statSchedules" style="color:var(--primary-light);">0</h2></div>
+      <div class="stat-card"><span>Bron so‘rovlari</span><h2 id="statBookings" style="color:var(--warning);">0</h2></div>
     </div>
-  </section>
 
-  <!-- 2. AGILE & SCRUM -->
-  <section id="agile" class="tab-section">
-    <div class="card">
-      <h2>Agile / Scrum Loyiha Rejasi va Sprintlar</h2>
-      <div class="grid-3" style="margin-bottom: 1rem;">
-        <div class="info-box"><strong>Product Owner</strong>O‘quv-uslubiy boshqarma boshlig‘i — talablar va ustuvorlikni belgilaydi.</div>
-        <div class="info-box"><strong>Scrum Master</strong>Jamoa yetakchisi — jarayonni boshqaradi va to‘siqlarni hal qiladi.</div>
-        <div class="info-box"><strong>Development Team</strong>Backend, Frontend dasturchilar va QA testerlar jamoasi.</div>
+    <!-- ADMIN PANELI -->
+    <div id="role-admin" class="role-section hidden">
+      <div class="panel">
+        <h3>🛡️ Admin: Bron so‘rovlarini tasdiqlash va nazorat qilish</h3>
+        <table>
+          <thead><tr><th>Xona</th><th>Tashabbuskor</th><th>Sana va Para</th><th>Sabab</th><th>Holat</th><th>Amal</th></tr></thead>
+          <tbody id="adminBookingsTable"></tbody>
+        </table>
       </div>
-      <table>
-        <thead>
-          <tr><th>Sprint</th><th>Davomiyligi</th><th>Asosiy Maqsad</th><th>Kutilayotgan Increment (Natija)</th></tr>
-        </thead>
-        <tbody>
-          <tr><td><strong>Sprint 1</strong></td><td>2 hafta</td><td>Ma’lumotlar bazasi va rollar tizimini yaratish</td><td>Tizim arxitekturasi, login va auditoriyalar katalogi</td></tr>
-          <tr><td><strong>Sprint 2</strong></td><td>2 hafta</td><td>Jadval integratsiyasi va bron qilish moduli</td><td>Bandlik xaritasi, konflikt tekshiruvi va bron tugmasi</td></tr>
-          <tr><td><strong>Sprint 3</strong></td><td>2 hafta</td><td>Aqlli qidiruv va shaxsiy kabinetlar</td><td>Filtrlar paneli, talaba/o‘qituvchi interfeysi va hisobotlar</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <!-- 3. UML DIAGRAMMALAR -->
-  <section id="uml" class="tab-section">
-    <div class="card">
-      <h2>UML Class Diagrammasi (Statik Model)</h2>
-      <p style="color: var(--muted); margin-bottom: 0.6rem;">Vorislik (Foydalanuvchi → Dispetcher, Dekanat, O‘qituvchi), Kompozitsiya (Auditoriya ♦ Jihoz) va Dasturiy qatlamlar (UI, Controller, Repository):</p>
-      <div class="uml-box">
-                       ┌───────────────────────┐
-                       │     Foydalanuvchi     │
-                       ├───────────────────────┤
-                       │ - id: int             │
-                       │ - login: String       │
-                       ├───────────────────────┤
-                       │ + kirish(): bool      │
-                       └───────────────────────┘
-                                   △ (Vorislik)
-           ┌───────────────────────┼───────────────────────┐
-┌─────────────────────┐ ┌─────────────────────┐ ┌─────────────────────┐
-│     Dispetcher      │ │       Dekanat       │ │      Oqituvchi      │
-├─────────────────────┤ ├─────────────────────┤ ├─────────────────────┤
-│ + jadvalBiriktirish()│ │ + xonaBronQilish()  │ │ + jihozKorish()     │
-└─────────────────────┘ └─────────────────────┘ └─────────────────────┘
-           │ 1                     │ 1
-           ▼ 0..*                  ▼ 0..*
-┌─────────────────────┐ 0..*   1 ┌─────────────────────┐ 1   0..* ┌─────────────────────┐
-│     DarsJadvali     │──────────│     Auditoriya      │──────────│        Bron         │
-├─────────────────────┤          ├─────────────────────┤          ├─────────────────────┤
-│ + konfliktTekshirish()│        │ + boshliginiTekshirish()│        │ + holatOzgartirish()│
-└─────────────────────┘          └─────────────────────┘          └─────────────────────┘
-                                            ◆ 1 (Kompozitsiya)
-                                            ▼ 0..*
-                                 ┌─────────────────────┐
-                                 │        Jihoz        │
-                                 └─────────────────────┘
-      </div>
-
-      <h3>UML Sequence Diagrammasi (UC-05: Bo‘sh auditoriyani bron qilish)</h3>
-      <div class="uml-box">
-Dekanat               BronUI            BronController        BronRepository
-   │                    │                     │                     │
-   │──yuborish(aId)────▶│                     │                     │
-   │                    │──saqlash(aId)──────▶│                     │
-   │                    │                     │──yozish(aId)───────▶│
-   │                    │                     │◀──natija: bool──────│
-   │  [alt: muvaffaqiyatli]                   │                     │
-   │                    │◀──────true──────────│                     │
-   │◀──Bron qilindi─────│                     │                     │
-   │  [else: xona band]                       │                     │
-   │                    │◀──────false─────────│                     │
-   │◀──Xatolik xabari───│                     │                     │
+      <div class="panel">
+        <h3>👥 Tizim foydalanuvchilari va rollar</h3>
+        <table>
+          <thead><tr><th>ID</th><th>F.I.Sh.</th><th>Login</th><th>Rol</th><th>Holat</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>Guzorov Farrux</td><td><code>admin</code></td><td>Administrator</td><td><span class="badge b-free">Faol</span></td></tr>
+            <tr><td>2</td><td>Karimov Sardor</td><td><code>dispetcher</code></td><td>O‘quv bo‘limi dispetcheri</td><td><span class="badge b-free">Faol</span></td></tr>
+            <tr><td>3</td><td>Rahimov Jasur</td><td><code>oqituvchi</code></td><td>Katta o‘qituvchi</td><td><span class="badge b-free">Faol</span></td></tr>
+            <tr><td>4</td><td>Aliyeva Madina</td><td><code>talaba</code></td><td>Talaba (ATT-324)</td><td><span class="badge b-free">Faol</span></td></tr>
+          </tbody>
+        </table>
       </div>
     </div>
-  </section>
 
-  <!-- 4. MA'LUMOTLAR BAZASI -->
-  <section id="db" class="tab-section">
-    <div class="card">
-      <h2>Relyatsion Ma'lumotlar Bazasi Strukturasi (5 ta jadval)</h2>
-      <table>
-        <thead>
-          <tr><th>Jadval nomi</th><th>Birlamchi kalit (PK)</th><th>Tashqi kalit (FK)</th><th>Asosiy maydonlar</th><th>Bog‘lanish</th></tr>
-        </thead>
-        <tbody>
-          <tr><td><strong>BINOLAR</strong></td><td><code>bino_id</code></td><td>—</td><td>bino_nomi, qavatlar_soni</td><td>1 : N → AUDITORIYALAR</td></tr>
-          <tr><td><strong>AUDITORIYALAR</strong></td><td><code>auditoriya_id</code></td><td><code>bino_id</code></td><td>xona_raqami, sigim, turi</td><td>1 : N → JADVAL / BRON</td></tr>
-          <tr><td><strong>FOYDALANUVCHILAR</strong></td><td><code>user_id</code></td><td>—</td><td>fish, rol (Dispetcher/Dekanat)</td><td>1 : N → JADVAL / BRON</td></tr>
-          <tr><td><strong>DARS_JADVALI</strong></td><td><code>jadval_id</code></td><td><code>auditoriya_id, user_id</code></td><td>hafta_kuni, para</td><td>N : 1 ← AUDITORIYALAR</td></tr>
-          <tr><td><strong>BRONLAR</strong></td><td><code>bron_id</code></td><td><code>auditoriya_id, user_id</code></td><td>sana, holat</td><td>N : 1 ← AUDITORIYALAR</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <!-- 5. TESTLASH VA JORIY ETISH -->
-  <section id="test" class="tab-section">
-    <div class="card">
-      <h2>Testlash Natijalari va Sifat Bahosi (Q = 82,5% — Yaxshi)</h2>
-      <div class="grid-2" style="margin-bottom: 1rem;">
-        <div>
-          <p><strong>Test muvaffaqiyati (T): 8 / 10 = 80%</strong></p>
-          <div class="progress-wrap"><div class="progress-bar" style="width: 80%;"></div></div>
-        </div>
-        <div>
-          <p><strong>Umumiy sifat ko‘rsatkichi (Q): 33 / 40 = 82,5%</strong></p>
-          <div class="progress-wrap"><div class="progress-bar" style="width: 82.5%; background: var(--success);"></div></div>
+    <!-- DISPETCHER PANELI -->
+    <div id="role-dispetcher" class="role-section hidden">
+      <div class="panel">
+        <h3>➕ Yangi auditoriya qo‘shish</h3>
+        <div class="form-inline">
+          <input type="text" id="newRoomBino" placeholder="Bino (masalan: AT binosi)" />
+          <input type="text" id="newRoomNum" placeholder="Xona raqami (masalan: 308-xona)" />
+          <input type="number" id="newRoomCap" placeholder="Sig'imi (masalan: 40)" />
+          <select id="newRoomType">
+            <option value="Ma'ruza">Ma'ruza zali</option>
+            <option value="Laboratoriya">Laboratoriya</option>
+            <option value="Amaliyot">Amaliyot xonasi</option>
+          </select>
+          <input type="text" id="newRoomEquip" placeholder="Jihozlar (Proektor, Wi-Fi)" />
+          <button class="btn-action" onclick="addRoom()">Xonani qo‘shish</button>
         </div>
       </div>
 
-      <table>
-        <thead>
-          <tr><th>Test ID</th><th>Tekshirilgan funksiya</th><th>Kutilgan natija</th><th>Holat</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>TC-01 / TC-02</td><td>Tizimga kirish va noto‘g‘ri parol nazorati</td><td>Autentifikatsiya to‘g‘ri ishladi</td><td><span class="tag tag-pass">PASS</span></td></tr>
-          <tr><td>TC-03 / TC-04</td><td>Bo‘sh xona qidirish va dars jadvali biriktirish</td><td>Ma’lumotlar bazaga saqlandi</td><td><span class="tag tag-pass">PASS</span></td></tr>
-          <tr><td>TC-05</td><td>Konflikt nazorati (bitta xonaga 2 ta dars)</td><td>Ikkinchi yozuv avtomatik bloklandi</td><td><span class="tag tag-pass">PASS</span></td></tr>
-          <tr><td>TC-07</td><td>Auditoriya yuklama (bandlik) foizini hisoblash</td><td>80% o‘rniga 75% chiqdi (BUG-01)</td><td><span class="tag tag-fail">FAIL</span></td></tr>
-          <tr><td>TC-09</td><td>Bir vaqtga takroriy bron yuborish</td><td>UNIQUE cheklovi qo‘shilishi kerak (BUG-02)</td><td><span class="tag tag-fail">FAIL</span></td></tr>
-          <tr><td>TC-10</td><td>Qidiruv va filtrlash tezkorligi</td><td>1,6 soniya (me’yor: 2 soniyagacha)</td><td><span class="tag tag-pass">PASS</span></td></tr>
-        </tbody>
-      </table>
-
-      <h3>Joriy etish strategiyasi: Pilot Deployment (14 kunlik reja)</h3>
-      <p style="color: var(--muted); font-size: 0.9rem;">
-        1-kun: Server tayyorlash → 2–3-kun: O‘rnatish va bazani ko‘chirish → 4–5-kun: Xodimlarni o‘qitish → 6–10-kun: Bitta fakultetda tajriba sinovi → 11–12-kun: Xatolarni tuzatish → 13–14-kun: To‘liq topshirish.
-      </p>
+      <div class="panel">
+        <h3>📅 Haftalik dars jadvaliga auditoriya biriktirish (Konflikt nazorati bilan)</h3>
+        <div class="form-inline">
+          <select id="schedRoom"></select>
+          <select id="schedDay">
+            <option>Dushanba</option><option>Seshanba</option><option>Chorshanba</option>
+            <option>Payshanba</option><option>Juma</option><option>Shanba</option>
+          </select>
+          <select id="schedPara">
+            <option value="1-para (08:30)">1-para (08:30)</option>
+            <option value="2-para (10:00)">2-para (10:00)</option>
+            <option value="3-para (11:30)">3-para (11:30)</option>
+            <option value="4-para (13:30)">4-para (13:30)</option>
+          </select>
+          <input type="text" id="schedSubject" placeholder="Fan nomi" />
+          <input type="text" id="schedGroup" placeholder="Guruh (masalan: ATT-324)" />
+          <input type="text" id="schedTeacher" placeholder="O‘qituvchi F.I.Sh." />
+          <button class="btn-action" onclick="addSchedule()">Jadvalga qo‘shish</button>
+        </div>
+        <table>
+          <thead><tr><th>Kun</th><th>Para</th><th>Auditoriya</th><th>Fan</th><th>Guruh</th><th>O‘qituvchi</th><th>Amal</th></tr></thead>
+          <tbody id="dispetcherSchedTable"></tbody>
+        </table>
+      </div>
     </div>
-  </section>
-</main>
 
-<footer>
-  Universitet auditoriyalaridan foydalanishni boshqarish axborot tizimi (UABAT) • 2026
-</footer>
+    <!-- O'QITUVCHI PANELI -->
+    <div id="role-oqituvchi" class="role-section hidden">
+      <div class="panel">
+        <h3>📌 Qo‘shimcha dars yoki tadbir uchun auditoriya bron qilish</h3>
+        <div class="form-inline">
+          <select id="teachRoom"></select>
+          <input type="date" id="teachDate" value="2026-12-19" />
+          <select id="teachPara">
+            <option value="1-para (08:30)">1-para (08:30)</option>
+            <option value="2-para (10:00)">2-para (10:00)</option>
+            <option value="3-para (11:30)">3-para (11:30)</option>
+            <option value="4-para (13:30)">4-para (13:30)</option>
+          </select>
+          <input type="text" id="teachReason" placeholder="Bron sababi (masalan: Ochik dars)" />
+          <button class="btn-action" onclick="requestBooking()">Bron so‘rovi yuborish</button>
+        </div>
+        <table>
+          <thead><tr><th>Auditoriya</th><th>Sana</th><th>Para</th><th>Sabab</th><th>Holat</th></tr></thead>
+          <tbody id="teacherBookingsTable"></tbody>
+        </table>
+      </div>
+      <div class="panel">
+        <h3>🖥️ Auditoriyalar va texnik jihozlar ro‘yxati</h3>
+        <table>
+          <thead><tr><th>Bino</th><th>Xona</th><th>Turi</th><th>Sig‘imi</th><th>Texnik jihozlar</th></tr></thead>
+          <tbody id="teacherRoomsTable"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- TALABA PANELI -->
+    <div id="role-talaba" class="role-section hidden">
+      <div class="panel">
+        <h3>🎓 Guruh dars jadvali va auditoriyalarni ko‘rish</h3>
+        <div class="form-inline" style="max-width: 400px;">
+          <input type="text" id="studentGroupFilter" placeholder="Guruhni yozing (masalan: ATT-324)" oninput="renderAll()" />
+        </div>
+        <table>
+          <thead><tr><th>Hafta kuni</th><th>Para</th><th>Auditoriya</th><th>Fan nomi</th><th>Guruh</th><th>O‘qituvchi</th></tr></thead>
+          <tbody id="studentSchedTable"></tbody>
+        </table>
+      </div>
+
+      <div class="panel">
+        <h3>🔍 Hozirgi bo‘sh auditoriyalar ro‘yxati (Mustaqil tayyorgarlik uchun)</h3>
+        <table>
+          <thead><tr><th>Bino</th><th>Auditoriya</th><th>Turi</th><th>Sig‘imi</th><th>Jihozlar</th><th>Holati</th></tr></thead>
+          <tbody id="studentRoomsTable"></tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</div>
 
 <script>
-  const rooms = [
-    { id: 101, bino: "Asosiy bino", xona: "105-xona", turi: "Ma'ruza", sigim: 120, jihoz: "2 ta Proektor, Mikrofon", busy: false },
-    { id: 102, bino: "AT binosi", xona: "204-xona", turi: "Laboratoriya", sigim: 30, jihoz: "30 ta Kompyuter, Smart-doska", busy: false },
-    { id: 103, bino: "AT binosi", xona: "301-xona", turi: "Amaliyot", sigim: 40, jihoz: "Proektor, Wi-Fi", busy: true },
-    { id: 104, bino: "Asosiy bino", xona: "210-xona", turi: "Ma'ruza", sigim: 90, jihoz: "Proektor, Konditsioner", busy: false },
-    { id: 105, bino: "Tabiiy fanlar", xona: "112-xona", turi: "Laboratoriya", sigim: 25, jihoz: "Maxsus stendlar, Proektor", busy: false },
-    { id: 106, bino: "AT binosi", xona: "305-xona", turi: "Amaliyot", sigim: 35, jihoz: "Televizor panel, Wi-Fi", busy: false }
+  // Boshlang'ich ma'lumotlar (LocalStorage)
+  const defaultRooms = [
+    { id: 1, bino: "Asosiy bino", xona: "105-xona", sigim: 120, turi: "Ma'ruza", jihoz: "2 ta Proektor, Mikrofon, Wi-Fi" },
+    { id: 2, bino: "AT binosi", xona: "204-xona", sigim: 30, turi: "Laboratoriya", jihoz: "30 ta Kompyuter, Smart-doska" },
+    { id: 3, bino: "AT binosi", xona: "301-xona", sigim: 40, turi: "Amaliyot", jihoz: "Proektor, Oq doska" },
+    { id: 4, bino: "Tabiiy fanlar", xona: "112-xona", sigim: 25, turi: "Laboratoriya", jihoz: "Maxsus stendlar, Proektor" }
   ];
 
-  function renderRooms() {
-    const type = document.getElementById('filterType').value;
-    const minCap = parseInt(document.getElementById('filterCap').value) || 0;
-    const grid = document.getElementById('roomsGrid');
-    grid.innerHTML = '';
+  const defaultSchedules = [
+    { id: 1, kun: "Dushanba", para: "1-para (08:30)", xona: "Asosiy bino — 105-xona", fan: "Axborot tizimlari", guruh: "ATT-324", oqituvchi: "Rahimov Jasur" },
+    { id: 2, kun: "Dushanba", para: "2-para (10:00)", xona: "AT binosi — 204-xona", fan: "Ma'lumotlar bazasi", guruh: "ATT-324", oqituvchi: "Rahimov Jasur" },
+    { id: 3, kun: "Seshanba", para: "1-para (08:30)", xona: "AT binosi — 301-xona", fan: "Web dasturlash", guruh: "ATT-324", oqituvchi: "Karimova Nilufar" }
+  ];
 
-    rooms.filter(r => (type === 'all' || r.turi === type) && r.sigim >= minCap).forEach(r => {
-      grid.innerHTML += `
-        <div class="room-card">
-          <strong>${r.bino} — ${r.xona}</strong>
-          <p style="font-size:0.85rem; color:#475569;">Turi: ${r.turi} | Sig'im: ${r.sigim} kishi</p>
-          <p style="font-size:0.82rem; color:#64748b;">Jihozlar: ${r.jihoz}</p>
-          <div class="room-status ${r.busy ? 'status-busy' : 'status-free'}">
-            ${r.busy ? '🔴 Band qilingan' : '🟢 Bo‘sh (Bron qilish mumkin)'}
-          </div>
-          <button class="btn-book" ${r.busy ? 'disabled' : ''} onclick="bookRoom(${r.id})">
-            ${r.busy ? 'Band' : 'Bron qilish'}
-          </button>
-        </div>
-      `;
-    });
+  const defaultBookings = [
+    { id: 1, xona: "AT binosi — 204-xona", user: "Rahimov Jasur (O‘qituvchi)", sana: "2026-12-19", para: "3-para (11:30)", sabab: "Qo‘shimcha laboratoriya", status: "Tasdiqlangan" },
+    { id: 2, xona: "Asosiy bino — 105-xona", user: "Rahimov Jasur (O‘qituvchi)", sana: "2026-12-20", para: "2-para (10:00)", sabab: "Ilmiy seminar", status: "Kutilmoqda" }
+  ];
+
+  let rooms = JSON.parse(localStorage.getItem('uabat_rooms')) || defaultRooms;
+  let schedules = JSON.parse(localStorage.getItem('uabat_schedules')) || defaultSchedules;
+  let bookings = JSON.parse(localStorage.getItem('uabat_bookings')) || defaultBookings;
+  let currentUser = null;
+
+  const users = {
+    admin: { pass: "123", name: "Guzorov Farrux", role: "Admin", label: "🛡️ Administrator" },
+    dispetcher: { pass: "123", name: "Karimov Sardor", role: "Dispetcher", label: "📅 Dispetcher" },
+    oqituvchi: { pass: "123", name: "Rahimov Jasur", role: "Oqituvchi", label: "👨‍🏫 O‘qituvchi" },
+    talaba: { pass: "123", name: "Aliyeva Madina (ATT-324)", role: "Talaba", label: "🎓 Talaba" }
+  };
+
+  function saveData() {
+    localStorage.setItem('uabat_rooms', JSON.stringify(rooms));
+    localStorage.setItem('uabat_schedules', JSON.stringify(schedules));
+    localStorage.setItem('uabat_bookings', JSON.stringify(bookings));
   }
 
-  function bookRoom(id) {
-    const room = rooms.find(r => r.id === id);
-    const date = document.getElementById('bookDate').value;
-    const para = document.getElementById('bookPara').value;
-    if (room && !room.busy) {
-      room.busy = true;
-      alert(`Muvaffaqiyatli! ${room.bino}, ${room.xona} (${date}, ${para}) uchun bron qilindi.`);
-      renderRooms();
+  function fillLogin(roleKey) {
+    document.getElementById('loginInput').value = roleKey;
+    document.getElementById('passInput').value = "123";
+  }
+
+  function handleLogin(e) {
+    e.preventDefault();
+    const u = document.getElementById('loginInput').value.trim().toLowerCase();
+    const p = document.getElementById('passInput').value.trim();
+    if (users[u] && users[u].pass === p) {
+      currentUser = users[u];
+      document.getElementById('loginError').style.display = 'none';
+      document.getElementById('loginView').style.display = 'none';
+      document.getElementById('appView').style.display = 'block';
+      document.getElementById('userFullName').textContent = currentUser.name;
+      document.getElementById('userRoleBadge').textContent = currentUser.label;
+
+      document.querySelectorAll('.role-section').forEach(el => el.classList.add('hidden'));
+      document.getElementById('role-' + u).classList.remove('hidden');
+      renderAll();
+    } else {
+      document.getElementById('loginError').style.display = 'block';
     }
   }
 
-  function openTab(tabId, btn) {
-    document.querySelectorAll('.tab-section').forEach(s => s.classList.remove('active'));
-    document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
-    document.getElementById(tabId).classList.add('active');
-    btn.classList.add('active');
+  function logout() {
+    currentUser = null;
+    document.getElementById('appView').style.display = 'none';
+    document.getElementById('loginView').style.display = 'flex';
   }
 
-  renderRooms();
+  function addRoom() {
+    const bino = document.getElementById('newRoomBino').value.trim();
+    const xona = document.getElementById('newRoomNum').value.trim();
+    const sigim = parseInt(document.getElementById('newRoomCap').value);
+    const turi = document.getElementById('newRoomType').value;
+    const jihoz = document.getElementById('newRoomEquip').value.trim() || "Standart jihozlar";
+    if (!bino || !xona || !sigim) return alert("Barcha maydonlarni to‘ldiring!");
+    rooms.push({ id: Date.now(), bino, xona, sigim, turi, jihoz });
+    saveData();
+    document.getElementById('newRoomBino').value = '';
+    document.getElementById('newRoomNum').value = '';
+    document.getElementById('newRoomCap').value = '';
+    document.getElementById('newRoomEquip').value = '';
+    renderAll();
+    alert("Yangi auditoriya bazaga qo‘shildi!");
+  }
+
+  function addSchedule() {
+    const xona = document.getElementById('schedRoom').value;
+    const kun = document.getElementById('schedDay').value;
+    const para = document.getElementById('schedPara').value;
+    const fan = document.getElementById('schedSubject').value.trim();
+    const guruh = document.getElementById('schedGroup').value.trim();
+    const oqituvchi = document.getElementById('schedTeacher').value.trim();
+    if (!fan || !guruh || !oqituvchi) return alert("Fan, guruh va o‘qituvchini kiriting!");
+
+    // Konflikt tekshiruvi
+    const conflict = schedules.find(s => s.xona === xona && s.kun === kun && s.para === para);
+    if (conflict) {
+      return alert(`XATOLIK (Konflikt)! ${xona} ${kun} kuni ${para} vaqtida "${conflict.guruh}" guruhi uchun band qilingan!`);
+    }
+
+    schedules.push({ id: Date.now(), kun, para, xona, fan, guruh, oqituvchi });
+    saveData();
+    document.getElementById('schedSubject').value = '';
+    renderAll();
+    alert("Dars jadvalga muvaffaqiyatli biriktirildi!");
+  }
+
+  function deleteSchedule(id) {
+    schedules = schedules.filter(s => s.id !== id);
+    saveData();
+    renderAll();
+  }
+
+  function requestBooking() {
+    const xona = document.getElementById('teachRoom').value;
+    const sana = document.getElementById('teachDate').value;
+    const para = document.getElementById('teachPara').value;
+    const sabab = document.getElementById('teachReason').value.trim();
+    if (!sana || !sabab) return alert("Sana va bron sababini kiriting!");
+
+    const dup = bookings.find(b => b.xona === xona && b.sana === sana && b.para === para && b.status !== 'Rad etildi');
+    if (dup) return alert("Bu xona tanlangan sana va parada allaqachon bron qilingan!");
+
+    bookings.push({ id: Date.now(), xona, user: currentUser.name, sana, para, sabab, status: "Kutilmoqda" });
+    saveData();
+    document.getElementById('teachReason').value = '';
+    renderAll();
+    alert("Bron so‘rovi Admin tasdig‘iga yuborildi!");
+  }
+
+  function setBookingStatus(id, status) {
+    const b = bookings.find(x => x.id === id);
+    if (b) { b.status = status; saveData(); renderAll(); }
+  }
+
+  function renderAll() {
+    // Statistikalar
+    document.getElementById('statTotalRooms').textContent = rooms.length;
+    document.getElementById('statFreeRooms').textContent = Math.max(0, rooms.length - 1);
+    document.getElementById('statSchedules').textContent = schedules.length;
+    document.getElementById('statBookings').textContent = bookings.length;
+
+    // Selectlarni to'ldirish
+    const roomOptions = rooms.map(r => `<option value="${r.bino} — ${r.xona}">${r.bino} — ${r.xona} (${r.sigim} o‘rin)</option>`).join('');
+    document.getElementById('schedRoom').innerHTML = roomOptions;
+    document.getElementById('teachRoom').innerHTML = roomOptions;
+
+    // Admin bron jadvali
+    document.getElementById('adminBookingsTable').innerHTML = bookings.map(b => `
+      <tr>
+        <td><strong>${b.xona}</strong></td>
+        <td>${b.user}</td>
+        <td>${b.sana} | ${b.para}</td>
+        <td>${b.sabab}</td>
+        <td><span class="badge ${b.status === 'Tasdiqlangan' ? 'b-free' : b.status === 'Rad etildi' ? 'b-busy' : 'b-wait'}">${b.status}</span></td>
+        <td>
+          <button class="btn-sm bg-green" onclick="setBookingStatus(${b.id}, 'Tasdiqlangan')">Tasdiqlash</button>
+          <button class="btn-sm bg-red" onclick="setBookingStatus(${b.id}, 'Rad etildi')">Rad etish</button>
+        </td>
+      </tr>
+    `).join('');
+
+    // Dispetcher jadvali
+    document.getElementById('dispetcherSchedTable').innerHTML = schedules.map(s => `
+      <tr>
+        <td>${s.kun}</td><td>${s.para}</td><td><strong>${s.xona}</strong></td>
+        <td>${s.fan}</td><td>${s.guruh}</td><td>${s.oqituvchi}</td>
+        <td><button class="btn-sm bg-red" onclick="deleteSchedule(${s.id})">O‘chirish</button></td>
+      </tr>
+    `).join('');
+
+    // O'qituvchi bronlari va xonalari
+    document.getElementById('teacherBookingsTable').innerHTML = bookings.map(b => `
+      <tr>
+        <td><strong>${b.xona}</strong></td><td>${b.sana}</td><td>${b.para}</td><td>${b.sabab}</td>
+        <td><span class="badge ${b.status === 'Tasdiqlangan' ? 'b-free' : b.status === 'Rad etildi' ? 'b-busy' : 'b-wait'}">${b.status}</span></td>
+      </tr>
+    `).join('');
+
+    document.getElementById('teacherRoomsTable').innerHTML = rooms.map(r => `
+      <tr><td>${r.bino}</td><td><strong>${r.xona}</strong></td><td>${r.turi}</td><td>${r.sigim} kishi</td><td>${r.jihoz}</td></tr>
+    `).join('');
+
+    // Talaba jadvali va xonalari
+    const grp = (document.getElementById('studentGroupFilter').value || '').toLowerCase();
+    document.getElementById('studentSchedTable').innerHTML = schedules
+      .filter(s => s.guruh.toLowerCase().includes(grp))
+      .map(s => `
+        <tr><td>${s.kun}</td><td>${s.para}</td><td><strong>${s.xona}</strong></td><td>${s.fan}</td><td>${s.guruh}</td><td>${s.oqituvchi}</td></tr>
+      `).join('');
+
+    document.getElementById('studentRoomsTable').innerHTML = rooms.map(r => `
+      <tr><td>${r.bino}</td><td><strong>${r.xona}</strong></td><td>${r.turi}</td><td>${r.sigim} kishi</td><td>${r.jihoz}</td><td><span class="badge b-free">Bo‘sh</span></td></tr>
+    `).join('');
+  }
 </script>
 </body>
 </html>
